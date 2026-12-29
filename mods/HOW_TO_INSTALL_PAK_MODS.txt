@@ -1,0 +1,47 @@
+========================================================================
+  DK_ModSettings — How to Install .PAK Mods in Dying Light
+========================================================================
+
+1. Drop any .pak (or .mpak) mod files directly into this  mods\  folder:
+     <Dying Light>\mods\YourMod.pak
+
+   (Subfolders work too! For example:  <Dying Light>\mods\MyMod\Data3.pak)
+
+2. Launch Dying Light. Every new .pak file is detected and enabled
+   automatically — no Data3.pak merging and no manual INI editing needed!
+
+3. Pause the game (Esc) -> MOD SETTINGS -> PAK MODS to:
+   - Turn individual .pak mods ON or OFF
+   - Adjust Load Order Priority (#1 = lowest, #N = highest — higher
+     numbers override lower ones)
+   - Toggle "Override DLC Files (After DLC)" so your .pak mods can
+     override DLC archives (The Following, Bozak, etc.) too
+   - Check file conflicts, archive health, and rescan mods\ anytime
+
+   (Restart Dying Light after changing .pak toggles or load order so
+   the engine reloads the updated archives cleanly.)
+
+------------------------------------------------------------------------
+  OPTIONAL: EDITING LOAD ORDER IN NOTEPAD  (mods\load_order.txt)
+------------------------------------------------------------------------
+DK_ModSettings automatically creates  mods\load_order.txt  when .pak
+mods are present. Mods load from top to bottom — LOWER lines override
+HIGHER lines. Prefix any line with "!" or "#" to disable it:
+
+  BetterParkour.pak
+  DarkerNights.pak
+  ! DisabledMod.pak
+
+------------------------------------------------------------------------
+  USING DLMM OR MIGRATING FROM dide_mod
+------------------------------------------------------------------------
+Using DLMM (dsound.dll)? Leave DLMM's dsound.dll and mods\ folder right
+where they are — DK_ModSettings uses version.dll and automatically pauses
+its built-in .PAK loader when DLMM is active so mods\ is never double-
+mounted. Delete DLMM's dsound.dll anytime if you want DK_ModSettings to
+manage your mods\ .pak files natively inside the Pause Menu instead.
+
+Migrating from dide_mod? Remove dide_mod's dsound.dll, install our
+version.dll + DK_ModSettings.asi, and leave dide_mod.ini in the Dying
+Light folder — DK_ModSettings automatically imports [CustomPak] entries
+(full/relative paths, enabled=1/0, stage=after_main / stage=after_dlc).

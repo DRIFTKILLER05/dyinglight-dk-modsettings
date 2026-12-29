@@ -1,0 +1,48 @@
+; Rename this file to YourModName.ini (removing the leading "_" and ".template")
+; and place it inside <Dying Light>\DK_ModSettings\ to appear in the Pause Menu.
+
+[Mod]
+Id = author.examplemod
+Name = Example Mod
+Version = 1.0.0
+Author = YourHandle
+Description = Example drop-in settings file for DK_ModSettings.
+ConfigFile = ExampleMod.ini
+Categories = Controls, Gameplay
+
+[Keybind:toggle_key]
+Category = Controls
+Label = Toggle Key
+Description = Key used to toggle the mod in-game.
+Section = Controls
+Key = ToggleKey
+Default = F5
+
+[Toggle:enabled]
+Category = Gameplay
+Label = Enable Mod
+Description = Turns the mod on or off.
+Section = Gameplay
+Key = Enabled
+Default = 1
+
+[Slider:multiplier]
+Category = Gameplay
+Label = Power Multiplier
+Description = Scales the effect strength.
+Section = Gameplay
+Key = Multiplier
+Min = 0.5
+Max = 5.0
+Step = 0.1
+Default = 1.0
+Format = %.1fx
+
+[Choice:mode]
+Category = Gameplay
+Label = Preset Mode
+Description = Choose how the mod behaves.
+Section = Gameplay
+Key = Mode
+Options = Balanced, Fun, Extreme
+Default = Balanced

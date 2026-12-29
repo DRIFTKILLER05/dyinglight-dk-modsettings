@@ -1,0 +1,122 @@
+========================================================================
+  DK_ModSettings — How to Add Your Mod's Settings to the Pause Menu
+========================================================================
+
+Your mod automatically gets its own separate tab in the MOD SETTINGS
+menu, with collapsible dropdown sections for each category.
+
+Pick whichever method fits your mod best:
+
+
+------------------------------------------------------------------------
+  OPTION 1: NO CODE (Drop-in .ini file — Easiest)
+------------------------------------------------------------------------
+Best for any mod that already reads an .ini config file.
+
+1. Create a file named  YourModName.ini  inside:
+     <Dying Light>\DK_ModSettings\
+   (Files starting with "_" like _example_mod.ini.template are ignored.)
+
+2. Paste and edit the template below (or copy _example_mod.ini.template):
+
+   [Mod]
+   Id = author.yourmod
+   Name = Your Mod Name
+   Version = 1.0.0
+   Author = YourHandle
+   Description = One-line summary shown at the bottom of the menu.
+   ConfigFile = YourMod.ini
+   ; Optional: Categories = General, Gameplay, Controls  (sets dropdown order)
+   ; ConfigFile (.ini or .cfg) is relative to the Dying Light folder.
+   ; Prefix with "Documents\" to target Documents\DyingLight\out\...
+   ; Comments (;) must be on their own line.
+
+   [Toggle:enabled]
+   Category = General
+   Label = Enable Mod
+   Description = Turns the mod on or off.
+   Section = General
+   Key = Enabled
+   Default = 1
+
+   [Slider:damage_mult]
+   Category = Gameplay
+   Label = Damage Multiplier
+   Description = Scales player melee damage.
+   Section = Gameplay
+   Key = DamageMult
+   Min = 0.5
+   Max = 5.0
+   Step = 0.1
+   Default = 1.0
+   Format = %.1fx
+
+   [Choice:difficulty]
+   Category = Gameplay
+   Label = Difficulty Preset
+   Description = Picks a preset value.
+   Section = Gameplay
+   Key = Difficulty
+   Options = Easy, Normal, Hard, Nightmare
+   Default = Normal
+
+   [Keybind:toggle_key]
+   Category = Controls
+   Label = Toggle Key
+   Description = Press any key or Mouse3/4/5 to rebind.
+   Section = Controls
+   Key = ToggleKey
+   Default = F5
+
+3. Launch Dying Light (or reopen MOD SETTINGS — new/edited files load
+   automatically). Every change saves straight to your ConfigFile!
+
+Supported section types:
+  [Toggle:id]   - On / Off switch (Default = 1/0, true/false, on/off; ValueStyle = bool|onoff)
+  [Slider:id]   - Integer or Float slider (use decimals for Float)
+  [Choice:id]   - Comma-separated Options list (StoreAs = name|index)
+  [Keybind:id]  - Interactive key/mouse rebind (AllowUnbind = 1, StoreAs = hex optional)
+  [Header:id]   - Extra collapsible dropdown subsection inside a Category
+
+
+------------------------------------------------------------------------
+  OPTION 2: C / C++ LIVE CALLBACKS (For native .asi mods)
+------------------------------------------------------------------------
+Best if your .asi mod wants instant in-memory updates & custom actions.
+Zero link dependency — your mod still works if DK_ModSettings isn't installed.
+
+1. Copy  sdk\dk_modsettings.h  into your .asi project.
+2. Call  DKMS_Acquire()  at startup and register your mod & callbacks:
+
+   #include "dk_modsettings.h"
+
+   const DKMS_API* api = DKMS_Acquire();
+   if (api) {
+       DKMS_ModDesc desc = { sizeof(DKMS_ModDesc) };
+       desc.id = "author.yourmod";
+       desc.name = "Your Mod Name";
+       desc.version = "1.0.0";
+       desc.author = "YourHandle";
+       desc.description = "Short summary shown in the footer.";
+       desc.on_save = SaveMyIni;
+
+       DKMS_ModHandle mod = api->register_mod(&desc);
+       DKMS_CatHandle cat = api->add_category(mod, "gameplay", "Gameplay");
+       api->add_toggle(mod, cat, "enabled", "Enable Feature",
+                       "Turns the feature on or off live.",
+                       1, GetEnabled, SetEnabled, NULL);
+   }
+
+3. See  sdk\dk_modsettings.h  for all control types (add_category,
+   add_header, add_toggle, add_choice, add_int, add_float, add_keybind,
+   add_action, refresh_ui).
+
+
+------------------------------------------------------------------------
+  TIPS & TROUBLESHOOTING
+------------------------------------------------------------------------
+- Each mod appears on its own separate tab (and in the MODS directory
+  when 5+ mods are installed) — settings never mix between mods.
+- Categories automatically become collapsible dropdown headers.
+- Check  Documents\DyingLight\out\DK_ModSettings\DK_ModSettings.log
+  to confirm your mod loaded with zero errors.
